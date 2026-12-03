@@ -189,23 +189,23 @@ async function generateRouters({
 		const http2 = {
 			...http,
 			service: `${serviceId}-http2`,
-			rule: `${rule} && HeadersRegexp(\`Content-Type\`, \`application/grpc*\`)`
+			rule: `${rule} && HeaderRegexp(\`Content-Type\`, \`application/grpc*\`)`
 		};
 		const http2WWW = {
 			...httpWWW,
 			service: `${serviceId}-http2`,
-			rule: `${rule} && HeadersRegexp(\`Content-Type\`, \`application/grpc*\`)`
+			rule: `${rule} && HeaderRegexp(\`Content-Type\`, \`application/grpc*\`)`
 		};
 		const https2 = {
 			...https,
 			service: `${serviceId}-http2`,
-			rule: `${rule} && HeadersRegexp(\`Content-Type\`, \`application/grpc*\`)`
+			rule: `${rule} && HeaderRegexp(\`Content-Type\`, \`application/grpc*\`)`
 		};
 
 		const https2WWW = {
 			...httpsWWW,
 			service: `${serviceId}-http2`,
-			rule: `${rule} && HeadersRegexp(\`Content-Type\`, \`application/grpc*\`)`
+			rule: `${rule} && HeaderRegexp(\`Content-Type\`, \`application/grpc*\`)`
 		};
 		return {
 			[`${serviceId}-${pathPrefix}`]: { ...http },
