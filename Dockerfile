@@ -39,6 +39,11 @@ RUN curl -SL https://cdn.coollabs.io/bin/$TARGETPLATFORM/pack-$PACK_VERSION -o /
 
 RUN chmod +x ~/.docker/cli-plugins/docker-compose /usr/bin/docker /usr/local/bin/pack
 
+# cdn.coollabs.io liefert keine Binaries mehr (HTML-404) - gute Binaries aus dem offiziellen Image uebernehmen
+COPY --from=ghcr.io/coollabsio/coolify:3.12.36 /usr/bin/docker /usr/bin/docker
+COPY --from=ghcr.io/coollabsio/coolify:3.12.36 /root/.docker/cli-plugins/docker-compose /root/.docker/cli-plugins/docker-compose
+COPY --from=ghcr.io/coollabsio/coolify:3.12.36 /usr/local/bin/pack /usr/local/bin/pack
+
 COPY --from=build /app/apps/api/build/ .
 # COPY --from=build /app/others/fluentbit/ ./fluentbit
 COPY --from=build /app/apps/ui/build/ ./public
