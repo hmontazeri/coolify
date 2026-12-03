@@ -31,7 +31,7 @@ const customConfig: Config = {
 	length: 3
 };
 
-export const defaultTraefikImage = `traefik:v2.8`;
+export const defaultTraefikImage = `traefik:${process.env.TRAEFIK_IMAGE || 'v3.7'}`;
 export function getAPIUrl() {
 	if (process.env.GITPOD_WORKSPACE_URL) {
 		const { href } = new URL(process.env.GITPOD_WORKSPACE_URL);
