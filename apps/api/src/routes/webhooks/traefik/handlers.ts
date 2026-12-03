@@ -490,9 +490,11 @@ export async function proxyConfiguration(request: FastifyRequest<OnlyId>, remote
 							httpBasicAuth
 						})
 					};
+					const containerName =
+						runningContainers[destinationDockerId]?.find((c) => c.startsWith(id)) || id;
 					traefik.http.services = {
 						...traefik.http.services,
-						...generateServices(serviceId, id, port, isHttp2, isHttps)
+						...generateServices(serviceId, containerName, port, isHttp2, isHttps)
 					};
 					if (httpBasicAuth) {
 						traefik.http.middlewares[`${serviceId}-${pathPrefix}-basic-auth`] = {
