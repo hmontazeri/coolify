@@ -1,6 +1,7 @@
 ARG PNPM_VERSION=7.11.0
 
 FROM node:18-slim as build
+ARG PNPM_VERSION=7.11.0
 WORKDIR /app
 
 RUN apt update && apt -y install curl
@@ -15,6 +16,7 @@ FROM node:18-slim
 WORKDIR /app
 ENV NODE_ENV production
 ARG TARGETPLATFORM
+ARG PNPM_VERSION=7.11.0
 
 # https://download.docker.com/linux/static/stable/
 ARG DOCKER_VERSION=20.10.18
@@ -27,7 +29,7 @@ ARG PACK_VERSION=0.27.0
 RUN apt update && apt -y install --no-install-recommends ca-certificates git git-lfs openssh-client curl jq cmake sqlite3 openssl psmisc python3 vim
 RUN apt-get clean autoclean && apt-get autoremove --yes && rm -rf /var/lib/{apt,dpkg,cache,log}/
 RUN npm --no-update-notifier --no-fund --global install pnpm@${PNPM_VERSION}
-RUN npm install -g npm@${PNPM_VERSION}
+RUN npm --no-update-notifier --no-fund --global install npm@9
 
 RUN mkdir -p ~/.docker/cli-plugins/
 
