@@ -8,7 +8,7 @@ RUN apt update && apt -y install curl
 RUN npm --no-update-notifier --no-fund --global install pnpm@${PNPM_VERSION}
 
 COPY . .
-RUN pnpm install
+RUN pnpm install --no-strict-peer-dependencies
 RUN pnpm build
 
 # Production build
@@ -48,7 +48,7 @@ COPY --from=build /app/docker-compose.yaml .
 COPY --from=build /app/apps/api/tags.json .
 COPY --from=build /app/apps/api/templates.json .
 
-RUN pnpm install -p
+RUN pnpm install -p --no-strict-peer-dependencies
 
 EXPOSE 3000
 ENV CHECKPOINT_DISABLE=1
